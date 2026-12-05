@@ -2479,6 +2479,8 @@ private:
             mCfgEnableTH12_ChromaticUFO_info.Gui(S(THPRAC_INGAMEINFO_12_UFO_SUPER_ULTRA_CHROMATIC_INFO_PRO));
             mCfgEnableTH13_ShowHits_autoly.Gui(S(THPRAC_INGAMEINFO_TH13_SHOW_HITS2));
             mCfgEnableTH13_ShowHitBar_autoly.Gui(S(THPRAC_INGAMEINFO_TH13_SHOW_HIT_BAR2));
+            mCfgEnableTH13_ShowTranceMeter_autoly.Gui(S(THPRAC_INGAMEINFO_TH13_SHOW_TRANCE_METER));
+            mCfgEnableTH13_ShowSpiritCount_autoly.Gui(S(THPRAC_INGAMEINFO_TH13_SHOW_SPIRIT_COUNT));
             mCfgEnableTH13_DisableMissTrance_autoly.Gui(S(THPRAC_TH13_DISABLE_TRANCE_AUTO));
             mCfgEnableTH14_ShowBonus_autoly.Gui(S(THPRAC_INGAMEINFO_TH14_SHOW_BONUS2));
             mCfgEnableTH14_ShowItemsCnt_autoly.Gui(S(THPRAC_INGAMEINFO_TH14_SHOW_ITEMS2));
@@ -2732,6 +2734,8 @@ private:
     THCfgCheckbox mCfgEnableTH13_ShowHits_autoly { "auto_th13_show_hits", false };
     THCfgCheckbox mCfgEnableTH13_ShowHitBar_autoly { "auto_th13_show_hitbar", false };
     THCfgCheckbox mCfgEnableTH13_DisableMissTrance_autoly { "auto_th13_disable_miss_trance", false };
+    THCfgCheckbox mCfgEnableTH13_ShowTranceMeter_autoly { "auto_th13_show_trance_meter", false };
+    THCfgCheckbox mCfgEnableTH13_ShowSpiritCount_autoly { "auto_th13_show_spirit_count", false };
     THCfgCheckbox mCfgEnableTH14_ShowBonus_autoly { "auto_th14_show_bonus", false };
     THCfgCheckbox mCfgEnableTH14_ShowItemsCnt_autoly { "auto_th14_show_item_cnt", false };
     THCfgCheckbox mCfgEnableTH14_ShowDropBar_autoly { "auto_th14_show_drop_bar", false };

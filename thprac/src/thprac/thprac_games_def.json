@@ -1410,6 +1410,8 @@
 	  "THPRAC_INGAMEINFO_TH13_SHOW_HITS2":["神灵庙显示连击","TD show hits","TD show hits"],
 	  "THPRAC_INGAMEINFO_TH13_SHOW_HIT_BAR":["显示连击条","show hit bar","show hit bar"],
 	  "THPRAC_INGAMEINFO_TH13_SHOW_HIT_BAR2":["神灵庙显示连击条","TD show hit bar","TD show hit bar"],
+	  "THPRAC_INGAMEINFO_TH13_SHOW_SPIRIT_COUNT":["神灵庙显示神灵数","TD show spirits count","TD show spirits count"],
+	  "THPRAC_INGAMEINFO_TH13_SHOW_TRANCE_METER":["神灵庙显示灵界表","TD show trance meter","TD show trance meter"],
 	  "THPRAC_INGAMEINFO_TH13_HITS":["连击","hits","hits"],
 	  "THPRAC_TH13_DISABLE_TRANCE_AUTO": [ "神灵庙自动禁用MISS后灵界", "TD Disable trance after miss", "TD Disable trance after miss" ],
 	  "THPRAC_TH13_DISABLE_TRANCE": [ "禁用MISS后灵界", "Disable trance after miss", "Disable trance after miss" ],
@@ -1422,6 +1424,8 @@
 	  "THPRAC_INGAMEINFO_TH14_SHOW_DROP_BAR":["显示掉落收集条","show drop bar","show drop bar"],
 	  "THPRAC_INGAMEINFO_TH14_SHOW_DROP_BAR2":["辉针城显示掉落收集条","DDC show drop bar","DDC show drop bar"],
 	  
+	  "THPRAC_INGAMEINFO_TH13_SPIRIT":["灵","spirit drop","spirit drop"],
+	  "THPRAC_INGAMEINFO_TH13_SPIRIT_COLLECT":["吃灵","spirit","spirit"],
 	  
 	  "THPRAC_INGAMEINFO_TH14_BONUS_NORMAL":["普通收点","normal bonus","normal bonus"],
 	  "THPRAC_INGAMEINFO_TH14_BONUS_20":["2.0收点","2.0 bonus","2.0 bonus"],

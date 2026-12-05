@@ -30,7 +30,12 @@ namespace TH15 {
     bool g_blind_view = false;
     float g_blind_size = 150.0f;
 
-    // bool g_show_bullet_hitbox=false;
+    // bool g_show_bullet_hitbox=true;
+    // std::vector<float> fff;
+    // std::deque<float> min_vals;
+    // std::deque<ImVec2> min_val_pos;
+    // std::deque<ImVec2> min_val_plpos;
+
     // struct laser_hitbox_draw {
     //     ImVec2 posA;
     //     ImVec2 posB;
@@ -935,6 +940,31 @@ namespace TH15 {
             ImGui::TextUnformatted(S(TH_ADV_OPT));
             ImGui::Separator();
             ImGui::BeginChild("Adv. Options", ImVec2(0.0f, 0.0f));
+
+            // fff.clear();
+            // for (auto& q : min_vals)
+            //     fff.push_back(q);
+            // 
+            // ImGui::PlotHistogram("aaa", [](void* data, int idx) -> float { return fff[idx]; }, (void*)fff.data(), min_vals.size(), 0, 0, FLT_MAX, FLT_MAX, ImVec2(0, 500));
+            // while (min_vals.size() > 60)
+            // {
+            //     min_vals.pop_front();
+            //     min_val_plpos.pop_front();
+            //     min_val_pos.pop_front();
+            // }
+            // std::string str;
+            // for (int i = 0; i < min_vals.size(); i++)
+            // {
+            //     str += std::format("\n{},{},{},{},{}", min_vals[i], min_val_plpos[i].x, min_val_plpos[i].y, min_val_pos[i].x, min_val_pos[i].y);
+            // }
+            // static char chs[10000];
+            // sprintf_s(chs, str.c_str());
+            // ImGui::InputTextMultiline("", chs,10000);
+            // if (ImGui::Button("copy"))
+            // {
+            //     ImGui::SetClipboardText(chs);
+            // }
+            // 
 
             if (BeginOptGroup<TH_GAME_SPEED>()) {
                 if (GameFPSOpt(mOptCtx))
@@ -2431,6 +2461,97 @@ namespace TH15 {
         }
     }
 
+    /*
+      void RenderBtHitbox(ImDrawList* p)
+      {
+          // show bullet hitbox
+          if (g_show_bullet_hitbox) {
+              DWORD ppl = *(DWORD*)0x04e9bb8;
+              if ((thPracParam.mode == 1 || THGuiRep::singleton().mRepStatus) && ppl) {
+                  ImGuiIO& io = ImGui::GetIO();
+                  float x_ratio = io.DisplaySize.x / 1280.0f;
+                  float y_ratio = io.DisplaySize.y / 960.0f;
+                  p->PushClipRect({ 64.0f * x_ratio, 32.0f * y_ratio }, { 832.0f * x_ratio, 928.0f * y_ratio });
+                  auto Multiply = [](ImVec2 a, ImVec2 b) -> ImVec2 {
+                      return { a.x * b.x - a.y * b.y, a.x * b.y + a.y * b.x };
+                  };
+                  auto Add = [](ImVec2 a, ImVec2 b) -> ImVec2 {
+                      return { a.x + b.x, a.y + b.y };
+                  };
+                  auto GetClientFromStage = [&](ImVec2 stage) -> ImVec2 {
+                      float x = stage.x;
+                      float y = stage.y;
+      
+                      y = y * 2.0f + 32.0f;
+                      x = x * 2.0f + 448.0f;
+                      return { x * x_ratio, y * y_ratio };
+                  };
+      
+                  // bts
+                  DWORD psht = *(DWORD*)(ppl + 0x2c008);
+                  if (psht) {
+                      float plhit = *(float*)(*(DWORD*)(ppl + 0x2c008) + 4);
+                      if ((*(BYTE*)(*(DWORD*)(0x04e9bb8) + 0x16294) & 0x10) != 0) // bigger
+                          plhit = (float)(*(float*)(*(DWORD*)(0x04e9bb8) + 0x2C044) * 3.5999999) * plhit;
+                      DWORD pbtx = *(DWORD*)(0x004e9a6c);
+      
+                      float cur_min = 999.0f;
+                      ImVec2 btp = {0,0 };
+                      if (pbtx) {
+                          DWORD iter = *(DWORD*)(pbtx + 0x6C);
+                          while (iter) {
+                              DWORD pbt = *(DWORD*)(iter);
+                              ImVec2 pos = *(ImVec2*)(pbt + 0xC38);
+      
+                              ImVec2 plpos = *(ImVec2*)(ppl + 0x618);
+                              float dx = pos.x - plpos.x;
+                              float dy = pos.y - plpos.y;
+                              float dist = sqrtf(dx * dx + dy * dy);
+                              if (dist < cur_min)
+                              {
+                                    cur_min = dist;
+                                  btp = pos;
+                              }
+                                
+                              DWORD v3 = *(DWORD*)(pbt + 0x20);
+                              if ((v3 & 2) != 0) {
+                                  if ((v3 & 0x40) != 0) {
+                                      if ((v3 & 0x10) == 0) {
+                                          // rc
+                                      } else {
+                                          float radius = *(float*)(pbt + 0x1438) * *(float*)(pbt + 0xC58);
+                                          float bt_hit2 = sqrt(radius * radius + plhit * plhit);
+                                          auto pos2 = GetClientFromStage(pos);
+                                          p->AddCircleFilled(pos2, bt_hit2 * x_ratio * 2.0f, 0x6622DDCC); // AGBR
+                                          p->AddCircle(pos2, bt_hit2 * x_ratio * 2.0f, 0xCCFF00FF); // AGBR
+                                          iter = *(DWORD*)(iter + 4);
+                                      }
+                                  } else if ((v3 & 0x10) != 0) {
+                                      float radius = *(float*)(pbt + 0xC58);
+                                      float bt_hit2 = sqrt(radius * radius + plhit * plhit);
+                                      auto pos2 = GetClientFromStage(pos);
+                                      p->AddCircleFilled(pos2, bt_hit2 * x_ratio * 2.0f, 0x6622DDCC); // AGBR
+                                      p->AddCircle(pos2, bt_hit2 * x_ratio * 2.0f, 0xCCFF00FF); // AGBR
+                                      iter = *(DWORD*)(iter + 4);
+                                  } else {
+                                      // rc
+                                  }
+                              }
+                          }
+                      }
+                      if (min_vals.size() == 0 || min_vals.back() != cur_min)
+                      {
+                        min_vals.push_back(cur_min);
+                          min_val_plpos.push_back(*(ImVec2*)(ppl + 0x618));
+                        min_val_pos.push_back(btp);
+
+                      }
+                  }
+              }
+          }
+      }
+     */
+
     void MakeReisenShieldANM(uintptr_t bombPtr, int32_t shieldCount)
     {
         if (!bombPtr || !shieldCount)
@@ -2625,6 +2746,8 @@ namespace TH15 {
         TH15InGameInfo::singleton().Update();
 
         auto p = ImGui::GetOverlayDrawList();
+        // RenderBtHitbox(p);
+
         // {
         //     ImGuiIO& io = ImGui::GetIO();
         //     float x_ratio = io.DisplaySize.x / 1280.0f;

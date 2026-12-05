@@ -419,6 +419,8 @@ void GameGuiInit(game_gui_impl impl, int device, int hwnd_addr,
         LauncherSettingGet("auto_th11_show_hint", g_adv_igi_options.th11_showHint);
         LauncherSettingGet("auto_th13_show_hits", g_adv_igi_options.th13_showHits);
         LauncherSettingGet("auto_th13_show_hitbar", g_adv_igi_options.th13_showHitBar);
+        LauncherSettingGet("auto_th13_show_trance_meter", g_adv_igi_options.th13_showTranceMeter);
+        LauncherSettingGet("auto_th13_show_spirit_count", g_adv_igi_options.th13_showSpiritCount);
         LauncherSettingGet("auto_th13_disable_miss_trance", g_adv_igi_options.th13_disable_miss_trance);
         LauncherSettingGet("auto_th14_fix_marisa_bug_using_0", g_adv_igi_options.th14_fixMarisaBug);
         LauncherSettingGet("auto_th14_show_bonus", g_adv_igi_options.th14_showBonus);
@@ -750,7 +752,7 @@ void InitHook(int ver,void* addr1, void* addr2)
         if (LauncherSettingGet("disable_alt_enter", disable_alt_enter) && disable_alt_enter) {
             g_input_opt.disable_alt_enter = true;
         } else {
-            g_input_opt.disable_f10_11_13 = false;
+            g_input_opt.disable_alt_enter = false;
         }
         LauncherSettingGet_KeyBind();
         LauncherSettingGet("disableJoy", g_input_opt.g_disable_joy);

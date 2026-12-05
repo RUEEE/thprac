@@ -684,7 +684,7 @@ namespace TH14 {
             ImGui::SetCursorPosX(ImGui::GetWindowSize().x * 0.5f - diff_pl_sz.x * 0.5f);
             ImGui::Text(diff_pl.c_str());
 
-            
+
 
             ImGui::Columns(2);
             float bonus_cnt_space = 0.0f;

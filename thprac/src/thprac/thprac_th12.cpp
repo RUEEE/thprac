@@ -774,28 +774,28 @@ namespace TH12 {
 
             ImGui::Text(S(THPRAC_INGAMEINFO_MISS_COUNT));
             ImGui::NextColumn();
-            ImGui::Text("%8d", mMissCount);
+            ImGui::Text("  %9d", mMissCount);
             ImGui::NextColumn();
             ImGui::Text(S(THPRAC_INGAMEINFO_BOMB_COUNT));
             ImGui::NextColumn();
-            ImGui::Text("%8d", mBombCount);
+            ImGui::Text("  %9d", mBombCount);
 
             ImGui::NextColumn();
             ImGui::Text(S(THPRAC_INGAMEINFO_12_UFO_COUNT3));
             ImGui::NextColumn();
-            ImGui::Text("%8d", mRVentraCount_Drop + mGVentraCount_Drop + mBVentraCount_Drop + mCVentraCount_Drop);
+            ImGui::Text("  %9d", mRVentraCount_Drop + mGVentraCount_Drop + mBVentraCount_Drop + mCVentraCount_Drop);
             ImGui::NextColumn();
             ImGui::Text(S(THPRAC_INGAMEINFO_12_UFO_COUNT2));
             ImGui::NextColumn();
-            ImGui::Text("%8d", mRVentraCount_Get + mGVentraCount_Get + mBVentraCount_Get);
+            ImGui::Text("  %9d", mRVentraCount_Get + mGVentraCount_Get + mBVentraCount_Get);
 
-            auto last_item_width = ImGui::GetItemRectSize().x;
+            auto width = ImGui::GetContentRegionAvailWidth();
 
             ImGui::NextColumn();
             ImGui::Text(S(THPRAC_INGAMEINFO_12_UFO_COUNT1));
             ImGui::NextColumn();
-            if (ufo_cnt_sz * 0.5 < last_item_width)
-                ImGui::SetCursorPosX(ImGui::GetCursorPosX() + last_item_width - ufo_cnt_sz * 0.5f);
+            if (ufo_cnt_sz * 0.5 < width)
+                ImGui::SetCursorPosX(ImGui::GetCursorPosX() + width * 0.5f - ufo_cnt_sz * 0.5f);
             ImGui::TextColored({ 1.0f, 0.5f, 0.5f, 1.0f }, "%d", mRUFOCount);
             ImGui::SameLine(0.0f,0.0f);
             ImGui::Text("/");

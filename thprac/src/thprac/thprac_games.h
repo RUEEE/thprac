@@ -44,6 +44,8 @@ namespace THPrac {
         bool th10_show_point_item = false;
         bool th11_showHint = false;
         bool th13_showHits = false;
+        bool th13_showTranceMeter = false;
+        bool th13_showSpiritCount = false;
         bool th13_showHitBar = false;
         bool th13_disable_miss_trance = false;
         bool th14_showBonus = false;

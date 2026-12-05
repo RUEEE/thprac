@@ -600,6 +600,8 @@ namespace TH13 {
         int32_t mMissCount;
         int32_t mBombCount;
         int32_t mTranceCount;
+        int32_t mSpiritCount[4];//R B G W
+        int32_t mSpiritCollectCount[4]; // R B G W
 
     protected:
         virtual void OnLocaleChange() override
@@ -638,6 +640,15 @@ namespace TH13 {
 
 
             ImGui::Columns(2);
+            {
+                int32_t* arr = mSpiritCount;
+                auto sp_cnt = std::format("{}/{}/{}/{}", arr[0], arr[1], arr[2], arr[3]);
+                auto sp_cnt_sz = ImGui::CalcTextSize(sp_cnt.c_str()).x;
+                auto width1 = ImGui::GetColumnWidth(1);
+                if (width1 < sp_cnt_sz)
+                    ImGui::SetColumnWidth(0, ImGui::GetWindowContentRegionWidth() - sp_cnt_sz);
+            }
+
             ImGui::Text(S(THPRAC_INGAMEINFO_MISS_COUNT));
             ImGui::NextColumn();
             ImGui::Text("%8d", mMissCount);
@@ -663,6 +674,47 @@ namespace TH13 {
                 else
                     col = { 0.3, 0.3, 1, 1 };
                 ImGui::TextColored(col, "%8d", hits);
+                ImGui::NextColumn();
+            }
+
+            if (g_adv_igi_options.th13_showSpiritCount) {
+                //RBGW
+                for (int k = 0; k < 2; k++)
+                {
+                    ImGui::Text(k == 0 ? S(THPRAC_INGAMEINFO_TH13_SPIRIT) : S(THPRAC_INGAMEINFO_TH13_SPIRIT_COLLECT));
+                    ImGui::NextColumn();
+                    int32_t* arr = mSpiritCount;
+                    auto sp_cnt = std::format("{}/{}/{}/{}", arr[0], arr[1], arr[2], arr[3]);
+                    auto sp_cnt_sz = ImGui::CalcTextSize(sp_cnt.c_str()).x;
+                    auto width = ImGui::GetContentRegionAvailWidth();
+                    if (sp_cnt_sz * 0.5 < width)
+                        ImGui::SetCursorPosX(ImGui::GetCursorPosX() + width * 0.5f - sp_cnt_sz * 0.5f);
+
+                    arr = k == 0 ? mSpiritCount : mSpiritCollectCount;
+
+                    ImGui::TextColored({ 0.5f, 0.5f, 1.0f, 1.0f }, "%d", arr[1]); // B
+                    ImGui::SameLine(0.0f, 0.0f);
+                    ImGui::Text("/");
+                    ImGui::SameLine(0.0f, 0.0f);
+                    ImGui::TextColored({ 0.9f, 0.9f, 0.9f, 1.0f }, "%d", arr[3]); // W
+                    ImGui::SameLine(0.0f, 0.0f);
+                    ImGui::Text("/");
+                    ImGui::SameLine(0.0f, 0.0f);
+                    ImGui::TextColored({ 1.0f, 0.5f, 0.5f, 1.0f }, "%d", arr[0]); // R
+                    ImGui::SameLine(0.0f, 0.0f);
+                    ImGui::Text("/");
+                    ImGui::SameLine(0.0f, 0.0f);
+                    ImGui::TextColored({ 0.5f, 1.0f, 0.5f, 1.0f }, "%d", arr[2]); // G
+                    ImGui::NextColumn();
+                }
+            }
+
+            if (g_adv_igi_options.th13_showTranceMeter) {
+                ImGui::Text(S(TH13_TRANCE_METER));
+                ImGui::NextColumn();
+
+                ImGui::Text("%5d/600", *(int32_t*)(0x004BE808));
+                ImGui::NextColumn();
             }
         }
 
@@ -717,7 +769,7 @@ namespace TH13 {
     EHOOK_ST(th13_master_disable2, 0x4130CE,6,{
         *(DWORD*)(pCtx->Esi + 0x0001917C) = 0;
     });
-    PATCH_ST(th13_disable_miss_trance, 0x405A4A, "9090");
+    PATCH_ST(th13_disable_miss_trance, 0x443417, "9090909090");
     
     float g_bossMoveDownRange = BOSS_MOVE_DOWN_RANGE_INIT;
     EHOOK_ST(th13_bossmovedown, 0x0041CD97,5,{
@@ -901,6 +953,8 @@ namespace TH13 {
                 InfLifeOpt();
                 ImGui::Checkbox(S(THPRAC_INGAMEINFO_TH13_SHOW_HITS), &(g_adv_igi_options.th13_showHits));
                 ImGui::Checkbox(S(THPRAC_INGAMEINFO_TH13_SHOW_HIT_BAR), &(g_adv_igi_options.th13_showHitBar));
+                ImGui::Checkbox(S(THPRAC_INGAMEINFO_TH13_SHOW_TRANCE_METER), &(g_adv_igi_options.th13_showTranceMeter));
+                ImGui::Checkbox(S(THPRAC_INGAMEINFO_TH13_SHOW_SPIRIT_COUNT), &(g_adv_igi_options.th13_showSpiritCount));
                 ImGui::SameLine();
                 HelpMarker(S(THPRAC_INGAMEINFO_ADV_DESC1));
                 ImGui::SameLine();
@@ -2239,11 +2293,33 @@ namespace TH13 {
     HOOKSET_ENDDEF()
 
     HOOKSET_DEFINE(THInGameInfo)
+    EHOOK_DY(th13_gen_spirit,0x438ECB,3,
+    {
+        int type = pCtx->Edi;
+        if (type == 4)
+            type = 1;
+        if (type>=0 && type<=4)
+            TH13InGameInfo::singleton().mSpiritCount[type]++;
+    })
+    EHOOK_DY(th13_collect_spirit1, 0x438B56, 7,
+    {
+        int type = pCtx->Eax;
+        if (type >= 0 && type <= 4)
+            TH13InGameInfo::singleton().mSpiritCollectCount[type]++;
+    })
+    EHOOK_DY(th13_collect_spirit2, 0x438D02, 7,
+    {
+        int type = pCtx->Eax;
+        if (type >= 0 && type <= 4)
+            TH13InGameInfo::singleton().mSpiritCollectCount[type]++;
+    })
     EHOOK_DY(th13_game_start, 0x42D3D7,7, // gamestart-bomb set
     {
         TH13InGameInfo::singleton().mBombCount = 0;
         TH13InGameInfo::singleton().mMissCount = 0;
         TH13InGameInfo::singleton().mTranceCount = 0;
+        for (int i=0;i<4;i++)
+                TH13InGameInfo::singleton().mSpiritCount[i] = TH13InGameInfo::singleton().mSpiritCollectCount[i] = 0;
     })
     EHOOK_DY(th13_bomb_dec, 0x40A404,5, // bomb dec
     {

@@ -7,7 +7,7 @@
 
 namespace THPrac {
 
-const char* th_glossary_str[3][1882] {
+const char* th_glossary_str[3][1886] {
     {
         "",
         "啤酒",
@@ -1113,6 +1113,10 @@ const char* th_glossary_str[3][1882] {
         "神灵庙显示连击",
         "显示连击条",
         "神灵庙显示连击条",
+        "神灵庙显示神灵数",
+        "神灵庙显示灵界表",
+        "灵",
+        "吃灵",
         "2.0收点",
         "雷",
         "残",
@@ -2997,6 +3001,10 @@ const char* th_glossary_str[3][1882] {
         "TD show hits",
         "show hit bar",
         "TD show hit bar",
+        "TD show spirits count",
+        "TD show trance meter",
+        "spirit drop",
+        "spirit",
         "2.0 bonus",
         "B",
         "L",
@@ -4881,6 +4889,10 @@ const char* th_glossary_str[3][1882] {
         "TD show hits",
         "show hit bar",
         "TD show hit bar",
+        "TD show spirits count",
+        "TD show trance meter",
+        "spirit drop",
+        "spirit",
         "2.0 bonus",
         "B",
         "L",
