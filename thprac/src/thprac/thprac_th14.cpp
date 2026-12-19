@@ -2985,31 +2985,31 @@ namespace TH14 {
         DWORD ppl = *(DWORD*)(0x004DB67C);
         if (ppl) {
             float num = 0.0f;
-            DWORD col = 0xFFFFFFFF;
-            DWORD col2 = 0xFF000000;
+            DWORD col = 0x88FFFFFF;
+            DWORD col2 = 0x88000000;
             if (items < 20) {
                 num = items / 20.0f;
-                col = 0xFF888888;
+                col = 0x88888888;
             } else if (items < 30) {
                 num = (items - 20.0f) / 10.0f;
-                col = 0xFF0000FF;
-                col2 = 0xFF888888;
+                col = 0x880000FF;
+                col2 = 0x88888888;
             } else if (items < 40) {
                 num = (items - 30.0f) / 10.0f;
-                col = 0xFF00FFCC;
-                col2 = 0xFF0000FF;
+                col = 0x8800FFCC;
+                col2 = 0x880000FF;
             } else if (items < 50) {
                 num = (items - 40.0f) / 10.0f;
-                col = 0xFF00FF00;
-                col2 = 0xFF00FFCC;
+                col = 0x8800FF00;
+                col2 = 0x8800FFCC;
             } else if (items < 60) {
                 num = (items - 50.0f) / 10.0f;
-                col = 0xFFFFCC00;
-                col2 = 0xFF00FF00;
+                col = 0x88FFCC00;
+                col2 = 0x8800FF00;
             } else {
                 num = 1.0f;
-                col = 0xFFFFFF00;
-                col2 = 0xFFFFCC00;
+                col = 0x88FFFF00;
+                col2 = 0x88FFCC00;
             }
             ImGuiIO& io = ImGui::GetIO();
             float x_ratio = io.DisplaySize.x / 1280.0f;
@@ -3075,11 +3075,16 @@ namespace TH14 {
                 if (border) {
                     ImVec2 pmin = { xpos - bar_xszhalf, ypos - bar_yofs - bar_yszhalf };
                     ImVec2 pmax = { pmin.x + bar_xszhalf * 2.0f, pmin.y + bar_yszhalf * 2.0f };
-                    AddQuad_Revd(pmin, pmax, 0xFFFFFF00);
+                    AddQuad_Revd(pmin, pmax, 0x88FFFF00);
                 } else {
                     ImVec2 pmin = { xpos - bar_xszhalf, ypos - bar_yofs - bar_yszhalf };
                     ImVec2 pmax = { pmin.x + bar_xszhalf * 2.0f, pmin.y + bar_yszhalf * 2.0f };
-                    AddQuad_Revd(pmin, pmax, 0xFFCCCCCC);
+                    if (items < 20)
+                        AddQuad_Revd(pmin, pmax, 0xFF888888);
+                    else if (items < 60)
+                        AddQuad_Revd(pmin, pmax, 0xFF00FFFF);
+                    else
+                        AddQuad_Revd(pmin, pmax, 0xFFFFEE00);
                 }
             }
             p->PopClipRect();

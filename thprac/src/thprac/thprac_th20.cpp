@@ -3956,13 +3956,32 @@ namespace TH20 {
         ReplaySaveParam(mb_to_utf16(repName, 932).c_str(), thPracParam.GetJson());
     }
 
+    // void __fastcall AnmVM_Reset_hook(uintptr_t self)
+    // {
+    //     uint32_t fast_id = GetMemContent<uint32_t>(self + 0x4C4);
+    //     memset((void*)self, 0, 0x5E4);
+    //     *(uint32_t*)(self + 0x4C4) = fast_id;
+    //     asm_call_rel<0x299D0, Thiscall>(self);
+    // }
+
     void __fastcall AnmVM_Reset_hook(uintptr_t self)
     {
-        uint32_t fast_id = GetMemContent<uint32_t>(self + 0x4C4);
-        memset((void*)self, 0, 0x5E4);
-        *(uint32_t*)(self + 0x4C4) = fast_id;
+        static constexpr struct {
+            uint32_t lo, hi;
+        } state[] = {
+            { 0x000, 0x4C0 },
+            { 0x4C8, 0x4E8 },
+            { 0x558, 0x564 },
+            { 0x570, 0x574 },
+            { 0x578, 0x5BC },
+            { 0x5CC, 0x5DC },
+        };
+        for (auto r : state)
+            memset((void*)(self + r.lo), 0, r.hi - r.lo);
         asm_call_rel<0x299D0, Thiscall>(self);
     }
+
+
     static char* sReplayPath = nullptr;
     static constinit HookCtx anmUninitFixHooks[] = {
         { .addr = 0x38974, .data = PatchCode("e800000000") },
