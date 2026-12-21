@@ -3087,6 +3087,17 @@ namespace TH14 {
                         AddQuad_Revd(pmin, pmax, 0xFFFFEE00);
                 }
             }
+            {
+                float L = 20.0f;
+                float N = 16;
+                for (float f = -192.0f; f < 192.0f; f += (384.0f-L)/N)
+                {
+                    float x1 = f * 2.0f * x_ratio + 448.0f * x_ratio;
+                    float x2 = (f+L) * 2.0f * y_ratio + 448.0f * x_ratio;
+                    float y = (*(DWORD*)(0x4f5828) == 1 ? 148.0f : 128.0f) * 2.0f * y_ratio + 32.0f * y_ratio;
+                    p->AddLine({ x1, y }, { x2, y }, 0xAAFFFF00, 2.0f);
+                }
+            }
             p->PopClipRect();
         }
     }
